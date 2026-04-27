@@ -1,15 +1,18 @@
-//
-//  CloudBillsApp.swift
-//  CloudBills
-//
-//  Created by Windix Feng on 27/4/2026.
-//
-
 import SwiftUI
 
 @main
 struct CloudBillsApp: App {
+    @State private var state = AppState()
+
     var body: some Scene {
-        Settings { Text("placeholder") }
+        MenuBarExtra(state.menuBarTitle) {
+            MenuBarView()
+                .environment(state)
+        }
+        .menuBarExtraStyle(.window)
+
+        Settings {
+            PreferencesView()
+        }
     }
 }
