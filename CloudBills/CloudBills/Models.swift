@@ -22,7 +22,7 @@ enum Provider: String, CaseIterable, Identifiable {
     case gcp
     case azure
 
-    var id: String { rawValue }
-    var filename: String { "\(rawValue).yaml" }
-    var displayName: String { rawValue.uppercased() }
+    nonisolated var id: String { rawValue }
+    nonisolated var filename: String { "\(rawValue).yaml" }
+    nonisolated var displayName: String { rawValue.uppercased() }
 }
