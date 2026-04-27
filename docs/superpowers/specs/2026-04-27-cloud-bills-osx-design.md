@@ -27,7 +27,7 @@ Static text label showing the sum of all account costs:
 
 States:
 - **Loading** (first launch, no data yet): `☁ …`
-- **Loaded**: `☁ $35.43` (sum of all successful accounts, in USD)
+- **Loaded**: `☁ $35.43` (naive sum of all successful accounts' `totalCost` values, ignoring currency differences — see note below)
 - **Offline** (backend unreachable): `☁ offline`
 
 ### Popup (MenuBarExtra .window style)
@@ -56,7 +56,8 @@ Updated 2 min ago
 
 - Providers shown as section headers, accounts indented beneath
 - Per-account errors shown as "error" in red (mirrors API's own error field)
-- Total row sums only successful accounts
+- Total row sums `totalCost` values across all successful accounts regardless of currency (see note below)
+- Each account row shows its own currency next to the amount (e.g. `$14.73 USD`)
 - "Updated X ago" shows time since last successful fetch
 - Loading spinner shown in place of list while first fetch is in progress
 
@@ -110,6 +111,12 @@ Preferences saved → UserDefaults → AppState reads on next fetch
 - Deployment target: macOS 14.0
 - `Info.plist`: `LSUIElement = YES` (suppresses Dock icon and main window)
 - No Swift Package dependencies required
+
+## Currency Note (v1 limitation)
+
+Each account in the API response carries its own `currency` field. Different providers may return costs in different currencies (e.g. AWS in USD, OCI in USD, GCP in USD, Azure in local currency). The backend does not perform currency conversion or aggregation.
+
+For v1, the app naively sums all `totalCost` values as if they were the same unit and labels the result with `$`. Each individual account row shows its own currency. Proper multi-currency aggregation should be handled by the backend API in a future version.
 
 ## Out of Scope (v1)
 
