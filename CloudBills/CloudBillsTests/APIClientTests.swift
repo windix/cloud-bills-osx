@@ -26,12 +26,19 @@ final class APIClientTests: XCTestCase {
     private var client: APIClient!
 
     override func setUp() {
+        super.setUp()
         let config = URLSessionConfiguration.ephemeral
         config.protocolClasses = [MockURLProtocol.self]
         client = APIClient(
             baseURL: URL(string: "http://localhost:3000")!,
             session: URLSession(configuration: config)
         )
+    }
+
+    override func tearDown() {
+        MockURLProtocol.handler = nil
+        client = nil
+        super.tearDown()
     }
 
     func test_fetchBalance_success() async throws {
