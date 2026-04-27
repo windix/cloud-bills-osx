@@ -71,6 +71,27 @@
 		};
 /* End PBXFrameworksBuildPhase section */
 
+/* Begin PBXShellScriptBuildPhase section */
+		0C71DD402F9EE731002A10DF /* Compile cloud-bills-server */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Compile cloud-bills-server";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "if [ \"$ACTION\" = \"clean\" ]; then\n    exit 0\nfi\nREPO_ROOT=\"$(git -C \"$SRCROOT\" rev-parse --git-common-dir)/..\"\nmake -C \"$(cd \"$REPO_ROOT\" && pwd)\" build-server\n";
+		};
+/* End PBXShellScriptBuildPhase section */
+
 /* Begin PBXGroup section */
 		0C71DD062F9EE731002A10DF = {
 			isa = PBXGroup;
@@ -99,6 +120,7 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 0C71DD302F9EE733002A10DF /* Build configuration list for PBXNativeTarget "CloudBills" */;
 			buildPhases = (
+				0C71DD402F9EE731002A10DF /* Compile cloud-bills-server */,
 				0C71DD0B2F9EE731002A10DF /* Sources */,
 				0C71DD0C2F9EE731002A10DF /* Frameworks */,
 				0C71DD0D2F9EE731002A10DF /* Resources */,
