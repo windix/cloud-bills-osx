@@ -3,7 +3,7 @@ import XCTest
 
 // Intercepts all URLSession traffic so tests never hit the network.
 final class MockURLProtocol: URLProtocol {
-    static var handler: ((URLRequest) throws -> (HTTPURLResponse, Data))?
+    nonisolated(unsafe) static var handler: ((URLRequest) throws -> (HTTPURLResponse, Data))?
 
     override class func canInit(with request: URLRequest) -> Bool { true }
     override class func canonicalRequest(for request: URLRequest) -> URLRequest { request }
@@ -22,6 +22,7 @@ final class MockURLProtocol: URLProtocol {
     override func stopLoading() {}
 }
 
+@MainActor
 final class APIClientTests: XCTestCase {
     private var client: APIClient!
 

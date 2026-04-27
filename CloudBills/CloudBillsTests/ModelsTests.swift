@@ -1,6 +1,7 @@
 import XCTest
 @testable import CloudBills
 
+@MainActor
 final class ModelsTests: XCTestCase {
 
     func test_decodeSuccessItem() throws {
