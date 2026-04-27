@@ -44,7 +44,9 @@ final class AppState {
         let stored = UserDefaults.standard.double(forKey: "refreshInterval")
         let interval = stored > 0 ? stored : 3600
         refreshTimer = Timer.scheduledTimer(withTimeInterval: interval, repeats: true) { [weak self] _ in
-            Task { await self?.fetch() }
+            Task { @MainActor [weak self] in
+                await self?.fetch()
+            }
         }
     }
 }
