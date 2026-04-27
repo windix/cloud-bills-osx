@@ -10,7 +10,8 @@ final class ModelsTests: XCTestCase {
         let item = try JSONDecoder().decode(BalanceItem.self, from: json)
         XCTAssertEqual(item.provider, "aws")
         XCTAssertEqual(item.account, "prod")
-        XCTAssertEqual(item.totalCost ?? 0, 14.73, accuracy: 0.001)
+        let totalCost = try XCTUnwrap(item.totalCost)
+        XCTAssertEqual(totalCost, 14.73, accuracy: 0.001)
         XCTAssertEqual(item.currency, "USD")
         XCTAssertNil(item.error)
     }
@@ -35,7 +36,8 @@ final class ModelsTests: XCTestCase {
         """.data(using: .utf8)!
         let items = try JSONDecoder().decode([BalanceItem].self, from: json)
         XCTAssertEqual(items.count, 2)
-        XCTAssertEqual(items[0].totalCost ?? 0, 14.73, accuracy: 0.001)
+        let totalCost = try XCTUnwrap(items[0].totalCost)
+        XCTAssertEqual(totalCost, 14.73, accuracy: 0.001)
         XCTAssertEqual(items[1].error, "credentials expired")
     }
 }
