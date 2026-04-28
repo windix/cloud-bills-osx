@@ -88,7 +88,7 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "if [ \"$ACTION\" = \"clean\" ]; then\n    exit 0\nfi\nREPO_ROOT=\"$(git -C \"$SRCROOT\" rev-parse --git-common-dir)/..\"\nmake -C \"$(cd \"$REPO_ROOT\" && pwd)\" build-server\n";
+			shellScript = "if [ \"$ACTION\" = \"clean\" ]; then\n    exit 0\nfi\nexport PATH=\"$HOME/.bun/bin:/opt/homebrew/bin:/usr/local/bin:$PATH\"\nREPO_ROOT=\"$(git -C \"$SRCROOT\" rev-parse --git-common-dir)/..\"\nmake -C \"$(cd \"$REPO_ROOT\" && pwd)\" build-server\n";
 		};
 /* End PBXShellScriptBuildPhase section */
 
