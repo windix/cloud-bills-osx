@@ -104,9 +104,12 @@ struct MenuBarView: View {
                 Spacer()
                 Button("Preferences…") { openSettings() }
                     .buttonStyle(.plain)
-                Button("Quit") { NSApplication.shared.terminate(nil) }
-                    .buttonStyle(.plain)
-                    .foregroundStyle(.secondary)
+                Button("Quit") {
+                    state.sidecar.stop()
+                    NSApplication.shared.terminate(nil)
+                }
+                .buttonStyle(.plain)
+                .foregroundStyle(.secondary)
             }
             .padding(.horizontal, 16)
             .padding(.vertical, 8)
