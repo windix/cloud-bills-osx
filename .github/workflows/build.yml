@@ -8,6 +8,9 @@ concurrency:
   group: build-main
   cancel-in-progress: true
 
+permissions:
+  contents: read
+
 jobs:
   build:
     name: Build CloudBills.app
@@ -21,6 +24,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          # CloudBills/CloudBills/Resources/ is one level inside the Xcode project dir — the double nesting is intentional
           gh release download server-latest \
             --repo windix/cloud-bills \
             --pattern 'cloud-bills-server' \
