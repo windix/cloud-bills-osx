@@ -9,7 +9,10 @@ concurrency:
   cancel-in-progress: true
 
 permissions:
-  contents: read
+  contents: write
+
+env:
+  GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
 jobs:
   build:
@@ -21,8 +24,6 @@ jobs:
         uses: actions/checkout@v6
 
       - name: Download cloud-bills-server binary
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           # CloudBills/CloudBills/Resources/ is one level inside the Xcode project dir — the double nesting is intentional
           gh release download server-latest \
@@ -48,9 +49,11 @@ jobs:
           cp -r "$RUNNER_TEMP/CloudBills.xcarchive/Products/Applications/CloudBills.app" .
           zip -r "CloudBills-${GITHUB_SHA::7}.zip" CloudBills.app
 
-      - name: Upload artifact
-        uses: actions/upload-artifact@v7
-        with:
-          name: CloudBills-macos
-          path: CloudBills-*.zip
-          retention-days: 30
+      - name: Publish pre-release
+        run: |
+          gh release delete dev-latest --yes --cleanup-tag 2>/dev/null || true
+          gh release create dev-latest \
+            --prerelease \
+            --title "Dev Build ${GITHUB_SHA::7}" \
+            --notes "Automated build from $(git log -1 --pretty='%s') (${GITHUB_SHA::7})" \
+            "CloudBills-${GITHUB_SHA::7}.zip"
