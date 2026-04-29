@@ -1,0 +1,51 @@
+name: Build macOS App
+
+on:
+  push:
+    branches: [main]
+
+concurrency:
+  group: build-main
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build CloudBills.app
+    runs-on: macos-15
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download cloud-bills-server binary
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release download server-latest \
+            --repo windix/cloud-bills \
+            --pattern 'cloud-bills-server' \
+            --dir CloudBills/CloudBills/Resources/
+          chmod +x CloudBills/CloudBills/Resources/cloud-bills-server
+
+      - name: Build & archive
+        run: |
+          xcodebuild archive \
+            -project CloudBills/CloudBills.xcodeproj \
+            -scheme CloudBills \
+            -configuration Release \
+            -archivePath "$RUNNER_TEMP/CloudBills.xcarchive" \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO
+
+      - name: Package .app
+        run: |
+          cp -r "$RUNNER_TEMP/CloudBills.xcarchive/Products/Applications/CloudBills.app" .
+          zip -r "CloudBills-${GITHUB_SHA::7}.zip" CloudBills.app
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: CloudBills-macos
+          path: CloudBills-*.zip
+          retention-days: 30
