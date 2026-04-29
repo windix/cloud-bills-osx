@@ -18,12 +18,12 @@
 Use `actions/checkout@v4` to clone the repo.
 
 ### 2.2 Download `cloud-bills-server` Binary
-Download the pre-built binary from the **latest GitHub Release** in `windix/cloud-bills`:
+Download the pre-built binary from the `server-latest` release tag in `windix/cloud-bills`:
 
 ```bash
-gh release download \
+gh release download server-latest \
   --repo windix/cloud-bills \
-  --pattern "cloud-bills-server" \
+  --pattern 'cloud-bills-server' \
   --dir CloudBills/CloudBills/Resources/
 
 chmod +x CloudBills/CloudBills/Resources/cloud-bills-server
